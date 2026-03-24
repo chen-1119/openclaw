@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""
+配置管理工具 - 影视公众号专用
+
+自动读取 .env 文件中的配置信息
+"""
+
+import os
+from pathlib import Path
+
+
+def load_config():
+    """加载配置文件"""
+    config = {}
+
+    # 获取当前脚本所在目录
+    script_dir = Path(__file__).parent
+    # 向上两级找到 skill 目录
+    skill_dir = script_dir.parent
+    env_file = skill_dir / '.env'
+
+    if env_file.exists():
+        with open(env_file, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                # 跳过注释和空行
+                if line and not line.startswith('#'):
+                    if '=' in line:
+                        key, value = line.split('=', 1)
+                        config[key.strip()] = value.strip()
+
+    return config
+
+
+def get_wechat_config():
+    """获取微信公众号配置 - 影视公众号"""
+    config = load_config()
+    return {
+        'app_id': config.get('WECHAT_APP_ID', ''),
+        'app_secret': config.get('WECHAT_APP_SECRET', '')
+    }
+
+
+def get_doubao_api_key():
+    """获取豆包 API 密钥"""
+    config = load_config()
+    return config.get('DOUBAO_API_KEY', '')
+
+
+def get_google_api_key():
+    """获取 Google API 密钥"""
+    config = load_config()
+    return config.get('GOOGLE_API_KEY', '')
+
+
+def get_default_provider():
+    """获取默认图片生成提供商"""
+    config = load_config()
+    return config.get('DEFAULT_PROVIDER', 'google')
+
+
+def get_markdown_config():
+    """获取 Markdown 排版配置"""
+    config = load_config()
+    return {
+        'converter': config.get('MARKDOWN_CONVERTER', 'doocs'),
+        'theme': config.get('MARKDOWN_THEME', None)  # None 表示由 Agent 动态选择
+    }
+
+
+def select_theme_by_content(title: str = "", content: str = "") -> str:
+    """
+    根据文章内容自动选择合适的主题
+
+    Args:
+        title: 文章标题
+        content: 文章内容
+
+    Returns:
+        str: 主题名称（orange, blue, green, purple, red, cyan, black, pink）
+    """
+    text = (title + " " + content).lower()
+
+    # 影视相关 → 根据类型选择
+    if any(keyword in text for keyword in ['电影', '剧', '综艺', '演员', '导演', '好莱坞', '韩剧', '美剧', '日剧']):
+        return 'dark'  # 影视类用深色主题
+
+    # 励志、鸡汤、女性相关 → orange
+    if any(keyword in text for keyword in ['励志', '成长', '女人', '女性', '独立', '搞钱', '改变', '蜕变']):
+        return 'orange'
+
+    # 科技、商务、职场 → blue
+    if any(keyword in text for keyword in ['科技', 'ai', '人工智能', '商务', '职场', '管理', '效率']):
+        return 'blue'
+
+    # 健康、养生、环保 → green
+    if any(keyword in text for keyword in ['健康', '养生', '环保', '自然', '运动', '饮食']):
+        return 'green'
+
+    # 情感、浪漫 → pink
+    if any(keyword in text for keyword in ['爱情', '恋爱', '浪漫', '情感', '甜蜜']):
+        return 'pink'
+
+    # 品牌、高端 → purple
+    if any(keyword in text for keyword in ['品牌', '奢侈', '高端', '优雅', '艺术']):
+        return 'purple'
+
+    # 旅行、文艺 → cyan
+    if any(keyword in text for keyword in ['旅行', '旅游', '游记', '文艺', '清新']):
+        return 'cyan'
+
+    # 节日、活动 → red
+    if any(keyword in text for keyword in ['节日', '春节', '新年', '活动', '庆祝']):
+        return 'red'
+
+    # 默认使用 dark（适合影视内容）
+    return 'dark'
+
+
+def get_article_config():
+    """获取文章格式配置"""
+    config = load_config()
+    return {
+        'show_title': config.get('ARTICLE_SHOW_TITLE', 'false').lower() == 'true',
+        'image_count': int(config.get('ARTICLE_IMAGE_COUNT', '3')),
+        'image_orientation': config.get('IMAGE_ORIENTATION', 'horizontal'),
+        'image_prompt_suffix': config.get('IMAGE_PROMPT_SUFFIX', '，16:9横屏构图')
+    }
+
+
+if __name__ == '__main__':
+    # 测试配置读取
+    wechat = get_wechat_config()
+    doubao_key = get_doubao_api_key()
+    markdown = get_markdown_config()
+    article = get_article_config()
+
+    print("微信公众号配置:")
+    print(f"  AppID: {wechat['app_id']}")
+    print(f"  AppSecret: {wechat['app_secret'][:10]}..." if wechat['app_secret'] else "  AppSecret: (not set)")
+    print(f"\n豆包 API Key: {doubao_key[:20]}..." if doubao_key else "\n豆包 API Key: (not set)")
+    print(f"\nMarkdown 排版配置:")
+    print(f"  转换器: {markdown['converter']}")
+    print(f"  主题: {markdown['theme'] or '动态选择'}")
+    print(f"\n文章格式配置:")
+    print(f"  正文显示标题: {article['show_title']}")
+    print(f"  配图数量: {article['image_count']}")
+    print(f"  图片方向: {article['image_orientation']}")
+    print(f"  图片提示词后缀: {article['image_prompt_suffix']}")

@@ -102,7 +102,32 @@ function extractPairingRequestId(message: string): string | null {
   return value.length > 0 ? value : null;
 }
 
-// Flattened schema: runtime validates per-action requirements.
+// Helper functions for node actions
+
+function extractPayload(raw: unknown): Record<string, unknown> {
+  return raw && typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
+}
+
+function parseCameraFacing(facing: string): CameraFacing {
+  const normalized = facing.toLowerCase();
+  if (normalized === "front" || normalized === "back") {
+    return normalized;
+  }
+  throw new Error("invalid facing (front|back)");
+}
+
+function resolveCameraFacings(facingRaw: string): CameraFacing[] {
+  const normalized = facingRaw.toLowerCase();
+  if (normalized === "both") {
+    return ["front", "back"];
+  }
+  if (normalized === "front" || normalized === "back") {
+    return [normalized];
+  }
+  throw new Error("invalid facing (front|back|both)");
+}
+
+// Schema for the nodes tool
 const NodesToolSchema = Type.Object({
   action: stringEnum(NODES_TOOL_ACTIONS),
   gatewayUrl: Type.Optional(Type.String()),
@@ -435,14 +460,12 @@ export function createNodesTool(options?: {
           case "device_health": {
             const node = readStringParam(params, "node", { required: true });
             const command = NODE_READ_ACTION_COMMANDS[action];
-            const payloadRaw = await invokeNodeCommandPayload({
+            const payload = await invokeNodeCommandPayload({
               gatewayOpts,
               node,
               command,
             });
-            const payload =
-              payloadRaw && typeof payloadRaw === "object" && payloadRaw !== null ? payloadRaw : {};
-            return jsonResult(payload);
+            return jsonResult(extractPayload(payload));
           }
           case "notifications_action": {
             const node = readStringParam(params, "node", { required: true });
@@ -465,7 +488,7 @@ export function createNodesTool(options?: {
             if (notificationAction === "reply" && !notificationReplyText) {
               throw new Error("notificationReplyText required when notificationAction=reply");
             }
-            const payloadRaw = await invokeNodeCommandPayload({
+            const payload = await invokeNodeCommandPayload({
               gatewayOpts,
               node,
               command: "notifications.actions",
@@ -475,9 +498,7 @@ export function createNodesTool(options?: {
                 replyText: notificationReplyText,
               },
             });
-            const payload =
-              payloadRaw && typeof payloadRaw === "object" && payloadRaw !== null ? payloadRaw : {};
-            return jsonResult(payload);
+            return jsonResult(extractPayload(payload));
           }
           case "camera_clip": {
             const node = readStringParam(params, "node", { required: true });

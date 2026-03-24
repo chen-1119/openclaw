@@ -87,9 +87,11 @@ export async function maybeCreateDynamicAgent(params: {
     agentDirTemplate.replace("{userId}", senderOpenId).replace("{agentId}", agentId),
   );
 
-  log(`feishu: creating dynamic agent "${agentId}" for user ${senderOpenId}`);
-  log(`  workspace: ${workspace}`);
-  log(`  agentDir: ${agentDir}`);
+  // Only log in debug mode to reduce token/compute overhead
+  if (process.env.DEBUG?.includes("agent")) {
+    log(`feishu: creating dynamic agent "${agentId}" for user ${senderOpenId}`);
+    log(`  workspace: ${workspace}, agentDir: ${agentDir}`);
+  }
 
   // Create directories
   await fs.promises.mkdir(workspace, { recursive: true });
