@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy and Resume Data Handling - MatchProof Resume</title>
+    <meta
+      name="description"
+      content="Privacy notes for MatchProof Resume, including how resume text, job descriptions, local validation events, and early access emails are handled."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+      <link rel="canonical" href="https://chen-1119.github.io/openclaw/privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MatchProof Resume" />
+    <meta property="og:title" content="Privacy and Resume Data Handling - MatchProof Resume" />
+    <meta property="og:description" content="Privacy notes for MatchProof Resume, including how resume text, job descriptions, local validation events, and early access emails are handled." />
+    <meta property="og:url" content="https://chen-1119.github.io/openclaw/privacy/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Privacy and Resume Data Handling - MatchProof Resume" />
+    <meta name="twitter:description" content="Privacy notes for MatchProof Resume, including how resume text, job descriptions, local validation events, and early access emails are handled." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chen-1119.github.io/openclaw/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Privacy and Data Handling",
+      "item": "https://chen-1119.github.io/openclaw/privacy/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html"><span class="brand-mark">MP</span><span>MatchProof Resume</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../index.html#checker">Tool</a>
+        <a href="../free-ats-resume-checker/">Free checker</a>
+        <a href="../best-ats-resume-checker/">Best tools</a>
+        <a href="../ats-resume-score-meaning/">Score guide</a>
+        <a href="../ats-resume-checker-guide/">Guide</a>
+        <a href="../pricing/">Pricing</a>
+      </nav>
+    </header>
+    <main class="page-main">
+      <section class="page-hero">
+        <div>
+          <p class="eyebrow">Privacy</p>
+          <h1>Privacy and data handling</h1>
+        </div>
+        <p>
+          MatchProof Resume is currently a browser-only static MVP. The checker runs locally
+          in your browser, and the page does not send resume text or job description text to a
+          server.
+        </p>
+      </section>
+      <section class="page-section">
+        <h2>Resume text</h2>
+        <p>
+          Resume text and job descriptions are used in the browser to calculate a match score,
+          missing keywords, and rewrite suggestions. The MVP does not upload or store the
+          original text.
+        </p>
+      </section>
+      <section class="page-section">
+        <h2>Local signal log</h2>
+        <p>
+          Local previews can record anonymous validation events in browser storage, such as
+          score, keyword counts, export intent, and selected early-access need. These events
+          exclude resume and job description text.
+        </p>
+      </section>
+      <section class="page-section">
+        <h2>Third-party resources</h2>
+        <p>
+          The deployable static package does not load third-party fonts, scripts, images, or
+          stylesheets. This keeps the checker fast and avoids extra browser requests before a
+          user submits the early access form.
+        </p>
+      </section>
+      <section class="page-section">
+        <h2>Early access form</h2>
+        <p>
+          If the site is deployed with Netlify Forms or another form backend, the email address
+          and selected need are sent to that form provider. Do not submit sensitive resume text
+          through the early access form.
+        </p>
+      </section>
+      <section class="page-section">
+        <h2>Production changes</h2>
+        <p>
+          If a future version adds accounts, AI processing, file uploads, analytics, payments,
+          or server-side storage, this page should be updated before those features launch.
+        </p>
+      </section>
+      <div class="cta-strip">
+        <strong>Use the checker without uploading your resume text.</strong>
+        <a href="../index.html#checker">Open checker</a>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <span>MatchProof Resume</span>
+      <span>
+        <a href="../about/index.html">About</a>
+        <a href="../privacy/index.html">Privacy</a>
+      </span>
+    </footer>
+  </body>
+</html>

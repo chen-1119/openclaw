@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATS Resume Checker - Free Resume Match Tool</title>
+    <meta
+      name="description"
+      content="Paste a resume and job description to get an ATS score, missing keywords, formatting warnings, and concrete rewrite suggestions before you apply."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an ATS resume checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An ATS resume checker compares a resume with a job description, then highlights match score, missing keywords, and formatting risks before an application is submitted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The MVP gives the match score, missing keywords, and rewrite suggestions before account creation. Paid features should unlock export, saved history, and job-specific rewrites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What ATS score is good?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A score above 80 is a strong match signal, 65 to 81 is promising, 48 to 64 needs targeted edits, and lower scores suggest the resume should be rewritten for that role."
+            }
+          }
+        ]
+      }
+    </script>
+    <script src="app.js" defer></script>
+      <link rel="canonical" href="https://chen-1119.github.io/openclaw/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MatchProof Resume" />
+    <meta property="og:title" content="ATS Resume Checker - Free Resume Match Tool" />
+    <meta property="og:description" content="Paste a resume and job description to get an ATS score, missing keywords, formatting warnings, and concrete rewrite suggestions before you apply." />
+    <meta property="og:url" content="https://chen-1119.github.io/openclaw/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ATS Resume Checker - Free Resume Match Tool" />
+    <meta name="twitter:description" content="Paste a resume and job description to get an ATS score, missing keywords, formatting warnings, and concrete rewrite suggestions before you apply." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MatchProof Resume",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://chen-1119.github.io/openclaw",
+  "description": "Browser-first ATS resume checker for matching a resume to one job description before applying.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chen-1119.github.io/openclaw/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ATS Resume Checker",
+      "item": "https://chen-1119.github.io/openclaw/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MatchProof Resume home">
+        <span class="brand-mark">MP</span>
+        <span>MatchProof Resume</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="free-ats-resume-checker/">Tool</a>
+        <a href="ats-resume-checker-alternative/">Alternative</a>
+        <a href="best-ats-resume-checker/">Best tools</a>
+        <a href="ats-resume-score-meaning/">Score guide</a>
+        <a href="ats-resume-checker-guide/">Guide</a>
+        <a href="pricing/">Pricing</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="tool-hero" id="checker">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Free ATS Resume Checker</p>
+          <h1>ATS Resume Checker for one job before you apply.</h1>
+          <p class="lead">
+            Paste your resume and the job description. Get a match score, missing keywords,
+            formatting warnings, and three rewrites without creating an account.
+          </p>
+          <div class="signal-row" aria-label="Market validation signals">
+            <span>Keyword: ATS Resume Checker</span>
+            <span>Volume estimate: 9.5k-17.1k</span>
+            <span>KD estimate: 12</span>
+          </div>
+        </div>
+
+        <section class="checker-shell reveal" aria-label="ATS resume checker">
+          <div class="tool-grid">
+            <form class="checker-form" id="checker-form">
+              <label for="resume-text">Resume text</label>
+              <p class="privacy-note">Runs in your browser. Resume and job text are not uploaded by this static MVP.</p>
+              <textarea
+                id="resume-text"
+                name="resume"
+                spellcheck="true"
+                placeholder="Paste your resume text here..."
+              ></textarea>
+
+              <label for="job-text">Job description</label>
+              <textarea
+                id="job-text"
+                name="job"
+                spellcheck="true"
+                placeholder="Paste the job description here..."
+              ></textarea>
+
+              <div class="action-row">
+                <button class="primary-action" type="submit">Analyze match</button>
+                <button class="secondary-action" type="button" id="example-button">
+                  Load example
+                </button>
+                <button class="ghost-action" type="button" id="clear-button">Clear</button>
+              </div>
+            </form>
+
+            <aside class="results-panel" aria-live="polite" aria-label="ATS result">
+              <div class="score-block">
+                <div class="score-ring" id="score-ring" style="--score: 0">
+                  <span id="score-value">--</span>
+                </div>
+                <div>
+                  <p class="result-kicker">ATS match score</p>
+                  <h2 id="result-title">Paste both inputs to start.</h2>
+                  <p id="result-summary">
+                    The free result appears here before any signup or payment gate.
+                  </p>
+                </div>
+              </div>
+
+              <div class="result-section">
+                <h3>Missing keywords</h3>
+                <div class="keyword-list" id="missing-keywords">
+                  <span>Waiting for job description</span>
+                </div>
+              </div>
+
+              <div class="result-section">
+                <h3>Rewrite suggestions</h3>
+                <ol class="suggestion-list" id="suggestions">
+                  <li>Add the target role and the strongest job keywords to your summary.</li>
+                  <li>Turn responsibility bullets into measurable outcomes.</li>
+                  <li>Mirror the employer's language where it is truthful.</li>
+                </ol>
+              </div>
+
+              <div class="result-section report-preview" id="free-report-preview">
+                <div class="report-head">
+                  <div>
+                    <p class="result-kicker">Free application plan</p>
+                    <h3>What to fix before you apply</h3>
+                  </div>
+                  <button class="secondary-action compact-action" type="button" id="copy-summary-button">
+                    Copy summary
+                  </button>
+                </div>
+                <dl class="report-stats" aria-label="Resume match summary">
+                  <div>
+                    <dt>Matched terms</dt>
+                    <dd id="matched-count">--</dd>
+                  </div>
+                  <div>
+                    <dt>Priority gaps</dt>
+                    <dd id="gap-count">--</dd>
+                  </div>
+                  <div>
+                    <dt>Parser risk</dt>
+                    <dd id="risk-level">--</dd>
+                  </div>
+                </dl>
+                <ul class="action-plan-list" id="action-plan">
+                  <li>Run the checker to generate a ten-minute edit plan.</li>
+                  <li>Keep the score free; upgrade only when you need export, history, or full rewrites.</li>
+                </ul>
+              </div>
+
+              <div class="locked-row">
+                <button type="button" id="export-button">Export PDF pack</button>
+                <span id="locked-message">
+                  Paid feature: rewrite pack, history, and export. <a href="pricing/">See pricing test</a>.
+                </span>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <section class="band band-tight">
+        <div class="section-head">
+          <p class="eyebrow">No-signup value gate</p>
+          <h2>Free score first. Workflow upgrades second.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>ATS score</h3>
+            <p>Shows whether this exact resume looks aligned with this exact job.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Missing terms</h3>
+            <p>Finds the phrases the job repeats that the resume does not mention yet.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Formatting warnings</h3>
+            <p>Flags short resumes, weak sections, dense paragraphs, and missing numbers.</p>
+          </article>
+          <article class="feature-card accent-card">
+            <h3>Paid unlock</h3>
+            <p>Job-specific rewrite, saved score history, and PDF/export pack.</p>
+            <a class="text-link" href="pricing/">See pricing test</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="band validation-band" id="launch-list">
+        <div class="validation-grid">
+          <div>
+            <p class="eyebrow">Launch validation</p>
+            <h2>Measure whether job seekers want the rewrite pack.</h2>
+            <p>
+              The free checker proves utility. The next signal is paid intent: export clicks,
+              saved-history interest, and emails from users who want job-specific rewrites.
+            </p>
+          </div>
+
+          <form
+            class="waitlist-form"
+            id="waitlist-form"
+            name="launch-list"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="launch-list" />
+            <p class="hidden-field">
+              <label>Do not fill this out <input name="bot-field" /></label>
+            </p>
+            <label for="waitlist-email">Email for early access</label>
+            <input
+              id="waitlist-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+            <label for="waitlist-need">What do you want unlocked first?</label>
+            <select id="waitlist-need" name="need">
+              <option value="rewrite-pack">Job-specific rewrite pack</option>
+              <option value="score-history">Saved ATS score history</option>
+              <option value="pdf-export">PDF and export pack</option>
+              <option value="bulk-versions">Multiple resume versions</option>
+            </select>
+            <button class="primary-action" type="submit">Join early access</button>
+            <p class="form-note" id="waitlist-note">
+              On static hosting this stores a private validation entry in this browser only.
+              Export the log before handoff; no full email is stored.
+            </p>
+          </form>
+
+          <aside class="metrics-panel" aria-label="Local validation metrics">
+            <h3>Local signal log</h3>
+            <p>
+              Export anonymized events before handoff. The log excludes resume and job
+              description text.
+            </p>
+            <dl>
+              <div>
+                <dt>Analyses</dt>
+                <dd id="metric-analyses">0</dd>
+              </div>
+              <div>
+                <dt>Export intents</dt>
+                <dd id="metric-export-intents">0</dd>
+              </div>
+              <div>
+                <dt>Summary copies</dt>
+                <dd id="metric-summary-copies">0</dd>
+              </div>
+              <div>
+                <dt>Waitlist</dt>
+                <dd id="metric-waitlist">0</dd>
+              </div>
+            </dl>
+            <button class="secondary-action" type="button" id="download-log-button">
+              Download validation log
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="band article-band" id="article-draft">
+        <section class="faq-strip" aria-label="ATS resume checker FAQ">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2>Questions buyers ask before trusting a resume score</h2>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>What is an ATS resume checker?</summary>
+              <p>
+                It compares a resume with a job description, then highlights match score,
+                missing keywords, and formatting risks before an application is submitted.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need to create an account?</summary>
+              <p>
+                The MVP gives the score, missing keywords, and rewrite suggestions before
+                account creation. Paid features should unlock export, saved history, and
+                job-specific rewrites.
+              </p>
+            </details>
+            <details>
+              <summary>What ATS score is good?</summary>
+              <p>
+                A score above 80 is a strong match signal, 65 to 81 is promising, 48 to 64
+                needs targeted edits, and lower scores suggest rewriting for that role.
+              </p>
+            </details>
+          </div>
+        </section>
+        <article class="article-shell">
+          <p class="eyebrow">First article</p>
+          <h2>How to use an ATS resume checker without overpaying for a broad AI suite</h2>
+          <p>
+            The searcher is not looking for general career advice. They want to know whether
+            one resume can pass a first screen for one job, and what to fix before applying.
+            A focused checker should solve that first step before asking for signup.
+          </p>
+          <h3>What a useful free result must include</h3>
+          <p>
+            A useful free result gives a score, missing keywords, formatting risks, and a few
+            concrete rewrite directions. Vague AI feedback is not enough; the user should leave
+            with changes they can make in the next ten minutes.
+          </p>
+          <h3>Where broad tools are too heavy</h3>
+          <p>
+            Broad suites make users design the workflow themselves. This tool packages the
+            prompt, checklist, scoring, and export path around a repeatable job-search task.
+          </p>
+          <h3>When to upgrade</h3>
+          <p>
+            Upgrade only when repeat use creates value: job-specific rewrites, saved score
+            history, multiple versions, and a clean PDF/export pack for applications.
+          </p>
+          <a class="text-link" href="ats-resume-checker-guide/">Read the full guide</a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MatchProof Resume</span>
+      <span>Built from the ATS Resume Checker opportunity brief, 2026-06-30.</span>
+      <span>
+        <a href="about/index.html">About</a>
+        <a href="privacy/index.html">Privacy</a>
+      </span>
+    </footer>
+  </body>
+</html>
